@@ -1,0 +1,112 @@
+/* The colours are those of the game: docs/design/v2/ui-notes.md, "Свет и цвет", first place. */
+:root {
+  color-scheme: dark;
+  --night: #24142F;
+  --face: #3A2347;
+  --rim: #59375F;
+  --dark: #170E23;
+  --text: #FFF5DF;
+  --soft: #D8C7DC;
+  --gold: #FFCD59;
+  --light: #FFEB98;
+  --ink: #301C24;
+  --cut: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+header, main {
+  max-width: 45rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* the plaid of the game under its lamp, which hangs at the top left */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 15rem;
+  z-index: -1;
+  background:
+    radial-gradient(34rem 17rem at 12% -4rem, rgb(255 235 152 / .34), transparent 72%),
+    repeating-linear-gradient(59deg, transparent 0 9px, rgb(110 66 112 / .7) 9px 11px, transparent 11px 40px, rgb(23 14 35 / .6) 40px 64px, transparent 64px 74px, rgb(110 66 112 / .5) 74px 75px, transparent 75px 84px),
+    repeating-linear-gradient(-31deg, transparent 0 9px, rgb(110 66 112 / .7) 9px 11px, transparent 11px 40px, rgb(23 14 35 / .6) 40px 64px, transparent 64px 74px, rgb(110 66 112 / .5) 74px 75px, transparent 75px 84px),
+    var(--face);
+  -webkit-mask-image: linear-gradient(#000 35%, transparent);
+  mask-image: linear-gradient(#000 35%, transparent);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  padding-top: 1.75rem;
+}
+
+.game {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+nav { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+nav a {
+  padding: .5rem .85rem;
+  font-size: .9375rem;
+  background: var(--face);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+nav a:hover { background: var(--rim); }
+nav a[aria-current] { background: var(--gold); color: var(--ink); }
+
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1 { margin: 3.5rem 0 1.5rem; font-size: clamp(1.9rem, 7vw, 2.6rem); font-weight: 800; }
+h2 { margin: 3rem 0 .75rem; font-size: 1.45rem; font-weight: 800; }
+h3 { margin: 1.75rem 0 .35rem; font-size: 1.0625rem; font-weight: 700; color: var(--light); }
+
+p, ul { margin: 0 0 1rem; }
+h1, h2, h3, p, li { overflow-wrap: break-word; }
+h1:lang(de), h1:lang(ru) { hyphens: auto; }
+:lang(ko) { word-break: keep-all; }
+ul { padding-left: 1.25rem; }
+li { margin-bottom: .4rem; }
+li::marker { color: var(--gold); }
+
+a { color: var(--gold); text-underline-offset: .18em; }
+a:hover { color: var(--light); }
+a:focus-visible { outline: 3px solid var(--light); outline-offset: 3px; }
+nav a:focus-visible { outline-offset: -4px; }
+
+.card {
+  padding: 1.1rem 1.35rem;
+  background: var(--face);
+  color: var(--soft);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+/* a gap that the owner still has to fill */
+mark { background: var(--gold); color: var(--ink); padding: 0 .25em; }
+
+.other { margin: 3.5rem 0 4rem; padding-top: 1.25rem; border-top: 1px solid var(--rim); }
+
+@media print {
+  body { background: none; color: #000; }
+  body::before, nav { display: none; }
+  h3, a, .card { color: inherit; background: none; }
+}
